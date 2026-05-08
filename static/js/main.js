@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: document.getElementById('name').value,
                 role: document.getElementById('role').value,
                 event: document.getElementById('event').value,
+                company: document.getElementById('company').value,
                 date: document.getElementById('date').value
             };
 
@@ -40,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('certNameRender').textContent = formData.name;
                 document.getElementById('certRoleRender').textContent = formData.role;
                 document.getElementById('certEventRender').textContent = formData.event;
+                document.getElementById('certCompanyRender').textContent = formData.company;
                 document.getElementById('certDateRender').textContent = formData.date;
                 document.getElementById('certIdRender').textContent = data.id;
 

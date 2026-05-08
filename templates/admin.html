@@ -33,6 +33,7 @@
                             <tr>
                                 <th>Certificate ID</th>
                                 <th>Name</th>
+                                <th>Company</th>
                                 <th>Role</th>
                                 <th>Event/Internship</th>
                                 <th>Date</th>
@@ -81,6 +82,9 @@
                     nameCell.textContent = cert.name;
                     nameCell.style.fontWeight = '600';
                     
+                    const companyCell = document.createElement('td');
+                    companyCell.textContent = cert.company || 'Unknown';
+                    
                     const roleCell = document.createElement('td');
                     roleCell.textContent = cert.role;
                     
@@ -96,6 +100,7 @@
                     
                     row.appendChild(idCell);
                     row.appendChild(nameCell);
+                    row.appendChild(companyCell);
                     row.appendChild(roleCell);
                     row.appendChild(eventCell);
                     row.appendChild(dateCell);

@@ -19,6 +19,12 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         ''')
+        # Try to add company column if it doesn't exist (for existing databases)
+        try:
+            cursor.execute('ALTER TABLE certificates ADD COLUMN company TEXT DEFAULT "Unknown"')
+        except sqlite3.OperationalError:
+            pass # Column already exists
+            
         conn.commit()
 
 init_db()
@@ -38,8 +44,9 @@ def create_certificate():
     role = data.get('role')
     event = data.get('event')
     date = data.get('date')
+    company = data.get('company')
 
-    if not all([name, role, event, date]):
+    if not all([name, role, event, date, company]):
         return jsonify({'error': 'All fields are required'}), 400
 
     cert_id = str(uuid.uuid4())
@@ -47,8 +54,8 @@ def create_certificate():
     with sqlite3.connect(DATABASE) as conn:
         cursor = conn.cursor()
         cursor.execute(
-            'INSERT INTO certificates (id, name, role, event, date) VALUES (?, ?, ?, ?, ?)',
-            (cert_id, name, role, event, date)
+            'INSERT INTO certificates (id, name, role, event, date, company) VALUES (?, ?, ?, ?, ?, ?)',
+            (cert_id, name, role, event, date, company)
         )
         conn.commit()
 
@@ -58,7 +65,7 @@ def create_certificate():
 def get_certificates():
     with sqlite3.connect(DATABASE) as conn:
         cursor = conn.cursor()
-        cursor.execute('SELECT id, name, role, event, date, created_at FROM certificates ORDER BY created_at DESC')
+        cursor.execute('SELECT id, name, role, event, date, company, created_at FROM certificates ORDER BY created_at DESC')
         rows = cursor.fetchall()
         
         certificates = []
@@ -69,7 +76,8 @@ def get_certificates():
                 'role': row[2],
                 'event': row[3],
                 'date': row[4],
-                'created_at': row[5]
+                'company': row[5],
+                'created_at': row[6]
             })
             
     return jsonify(certificates)
@@ -78,7 +86,7 @@ def get_certificates():
 def get_certificate(cert_id):
     with sqlite3.connect(DATABASE) as conn:
         cursor = conn.cursor()
-        cursor.execute('SELECT id, name, role, event, date, created_at FROM certificates WHERE id = ?', (cert_id,))
+        cursor.execute('SELECT id, name, role, event, date, company, created_at FROM certificates WHERE id = ?', (cert_id,))
         row = cursor.fetchone()
         
         if row:
@@ -88,7 +96,8 @@ def get_certificate(cert_id):
                 'role': row[2],
                 'event': row[3],
                 'date': row[4],
-                'created_at': row[5]
+                'company': row[5],
+                'created_at': row[6]
             }
             return jsonify(certificate)
         else:
