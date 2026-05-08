@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass">
+            <h1>🎓 CertiGen</h1>
+            <nav>
+                <a href="/">Generate</a>
+                <a href="/admin">Admin Panel</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Form Section -->
+            <section class="form-section glass" id="formSection">
+                <h2>Create New Certificate</h2>
+                <p>Fill out the details below to generate a beautiful, unique certificate.</p>
+                <form id="certificateForm">
+                    <div class="input-group">
+                        <label for="name">Recipient Name</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. Jane Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="role">Role / Position</label>
+                        <input type="text" id="role" name="role" required placeholder="e.g. Software Engineering Intern">
+                    </div>
+                    <div class="input-group">
+                        <label for="event">Event or Internship</label>
+                        <input type="text" id="event" name="event" required placeholder="e.g. Summer Code Camp 2026">
+                    </div>
+                    <div class="input-group">
+                        <label for="date">Date of Completion</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Generate Certificate</button>
+                </form>
+            </section>
+
+            <!-- Result Section (hidden initially) -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-actions glass">
+                    <h2>Certificate Ready! 🎉</h2>
+                    <p>Your certificate has been generated securely.</p>
+                    <div class="btn-group">
+                        <button id="downloadBtn" class="btn-primary">Download Image</button>
+                        <button id="createAnotherBtn" class="btn-secondary">Create Another</button>
+                    </div>
+                </div>
+
+                <!-- Certificate Template Container -->
+                <div class="certificate-wrapper" id="certificateWrapper">
+                    <div class="certificate" id="certificateTemplate">
+                        <div class="cert-border"></div>
+                        <div class="cert-content">
+                            <h1 class="cert-title">CERTIFICATE</h1>
+                            <h3 class="cert-subtitle">OF COMPLETION</h3>
+                            <div class="cert-presented-to">This is proudly presented to</div>
+                            <h2 class="cert-name" id="certNameRender">John Doe</h2>
+                            <div class="cert-description">
+                                For successfully completing their role as <strong id="certRoleRender">Developer</strong> 
+                                during <strong id="certEventRender">Event Name</strong>.
+                            </div>
+                            <div class="cert-footer">
+                                <div class="cert-date-col">
+                                    <div class="cert-line"></div>
+                                    <span id="certDateRender">2026-05-08</span>
+                                    <span>Date</span>
+                                </div>
+                                <div class="cert-id-col">
+                                    <div class="cert-badge">🏆</div>
+                                    <span class="cert-id-text">ID: <span id="certIdRender">123456</span></span>
+                                </div>
+                                <div class="cert-sign-col">
+                                    <div class="cert-line" style="font-family: 'Brush Script MT', cursive; font-size: 24px; border:none; border-bottom: 2px solid #555;">Antigravity</div>
+                                    <span>Authorized Signature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

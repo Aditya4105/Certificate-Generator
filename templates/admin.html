@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CertiGen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass">
+            <h1>🎓 CertiGen</h1>
+            <nav>
+                <a href="/">Generate</a>
+                <a href="/admin" class="active">Admin Panel</a>
+            </nav>
+        </header>
+
+        <main class="main-content admin-main">
+            <section class="admin-section glass">
+                <div class="admin-header">
+                    <h2>Certificate Database</h2>
+                    <button id="refreshBtn" class="btn-secondary">Refresh</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Certificate ID</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Event/Internship</th>
+                                <th>Date</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <tr>
+                                <td colspan="6" class="loading-state">Loading certificates...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchCertificates();
+            document.getElementById('refreshBtn').addEventListener('click', fetchCertificates);
+        });
+
+        async function fetchCertificates() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" class="loading-state">Loading certificates...</td></tr>';
+            
+            try {
+                const response = await fetch('/api/certificates');
+                const data = await response.json();
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="loading-state">No certificates generated yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = '';
+                data.forEach(cert => {
+                    const row = document.createElement('tr');
+                    
+                    const idCell = document.createElement('td');
+                    idCell.textContent = cert.id.split('-')[0] + '...';
+                    idCell.title = cert.id; // full id on hover
+                    
+                    const nameCell = document.createElement('td');
+                    nameCell.textContent = cert.name;
+                    nameCell.style.fontWeight = '600';
+                    
+                    const roleCell = document.createElement('td');
+                    roleCell.textContent = cert.role;
+                    
+                    const eventCell = document.createElement('td');
+                    eventCell.textContent = cert.event;
+                    
+                    const dateCell = document.createElement('td');
+                    dateCell.textContent = cert.date;
+                    
+                    const createdCell = document.createElement('td');
+                    const createdDate = new Date(cert.created_at + 'Z'); // sqlite timestamp might need 'Z' to parse as UTC
+                    createdCell.textContent = createdDate.toLocaleString();
+                    
+                    row.appendChild(idCell);
+                    row.appendChild(nameCell);
+                    row.appendChild(roleCell);
+                    row.appendChild(eventCell);
+                    row.appendChild(dateCell);
+                    row.appendChild(createdCell);
+                    
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Failed to fetch certificates:", error);
+                tbody.innerHTML = '<tr><td colspan="6" class="loading-state" style="color: var(--danger-color);">Error loading data.</td></tr>';
+            }
+        }
+    </script>
+</body>
+</html>

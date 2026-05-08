@@ -1,0 +1,428 @@
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --cert-bg: #ffffff;
+    --cert-text: #1e293b;
+    --cert-accent: #0f172a;
+    --cert-gold: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(circle at top right, #1e1b4b, #0f172a, #020617);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-header nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.app-header nav a:hover,
+.app-header nav a.active {
+    color: var(--text-primary);
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Form Section */
+.form-section {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.form-section h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.form-section p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.input-group input {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Result Section */
+.result-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+.result-actions {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.result-actions h2 {
+    color: var(--success-color);
+    margin-bottom: 0.5rem;
+}
+
+.result-actions p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-group button {
+    width: auto;
+    margin-top: 0;
+}
+
+/* Certificate Template (Beautiful Design) */
+.certificate-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 2rem;
+}
+
+.certificate {
+    width: 800px;
+    height: 600px;
+    background: var(--cert-bg);
+    color: var(--cert-text);
+    position: relative;
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+}
+
+.cert-border {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 2px solid var(--cert-gold);
+    outline: 8px solid var(--cert-accent);
+    outline-offset: -12px;
+}
+
+.cert-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cert-title {
+    font-size: 3.5rem;
+    letter-spacing: 10px;
+    color: var(--cert-accent);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.cert-subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    color: var(--cert-gold);
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+.cert-presented-to {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cert-name {
+    font-size: 3.5rem;
+    color: var(--cert-accent);
+    margin-bottom: 2rem;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    border-bottom: 2px solid var(--cert-gold);
+    padding-bottom: 0.5rem;
+    width: 80%;
+}
+
+.cert-description {
+    font-size: 1.2rem;
+    color: #475569;
+    line-height: 1.6;
+    max-width: 80%;
+    margin-bottom: 4rem;
+}
+
+.cert-description strong {
+    color: var(--cert-accent);
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 90%;
+    position: absolute;
+    bottom: 20px;
+}
+
+.cert-date-col, .cert-sign-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cert-line {
+    width: 200px;
+    border-bottom: 1px solid var(--cert-text);
+    margin-bottom: 0.5rem;
+}
+
+.cert-id-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cert-badge {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.cert-id-text {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-family: monospace;
+}
+
+.cert-date-col span, .cert-sign-col span {
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Admin Panel */
+.admin-main {
+    align-items: flex-start;
+}
+
+.admin-section {
+    padding: 2rem;
+    width: 100%;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.glass-table th, .glass-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-table th {
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.glass-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.loading-state {
+    text-align: center;
+    padding: 3rem !important;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .certificate-wrapper {
+        transform: scale(0.8);
+        transform-origin: top center;
+        margin-bottom: -100px;
+    }
+}
+
+@media (max-width: 600px) {
+    .certificate-wrapper {
+        transform: scale(0.5);
+        transform-origin: top center;
+        margin-bottom: -250px;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+}
